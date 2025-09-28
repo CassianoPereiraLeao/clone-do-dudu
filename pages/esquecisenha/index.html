@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Esqueci a senha - Bem-Estar Jovem</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <a href="/index.html">
+        <img src="../../assets/imgs/logo.png" alt="Bem-Estar Jovem" />
+      </a>
+    </div>
+
+    <button class="menu-hamburguer" aria-label="Abrir menu">☰</button>
+
+    <nav>
+      <a href="../../index.html">Home</a>
+      <a href="../blog">Blog</a>
+      <a href="../sobre">Sobre nós</a>
+      <a href="../contato">Contato</a>
+
+      <form id="searchForm" action="../busca" method="GET">
+        <input type="search" name="q" aria-label="Buscar" placeholder="Buscar" />
+        <button type="submit">🔍</button>
+      </form>
+
+      <a href="../login" class="btn-login">Login</a>
+      <a href="../cadastro" class="btn-cadastrar">Cadastro</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Esqueci minha senha</h2>
+    <form id="forgotForm" onsubmit="handleSubmit(event)">
+      <input type="email" id="email" placeholder="Digite seu e-mail" required />
+      <button type="submit" id="submit">Enviar link de recuperação</button>
+    </form>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message");
+
+      // Aqui seria feita uma requisição para o servidor (backend)
+      // Por enquanto, vamos simular com uma mensagem
+
+      message.innerText = `Se o e-mail ${email} estiver cadastrado, enviaremos instruções para redefinir sua senha.`;
+    }
+  </script>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../sobre">Sobre nós</a></li>
+          <li><a href="../contato">Contato</a></li>
+          <li><a href="../blog">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Recursos</h3>
+        <ul>
+          <li><a href="../termos">Termos e condições</a></li>
+          <li><a href="../privacidade">Política de Privacidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Siga-nos</h3>
+        <div class="social-icons">
+          <a href="https://www.facebook.com" aria-label="Facebook">
+            <img src="../../assets/imgs/face.png" alt="Facebook">
+          </a>
+
+          <a href="https://www.instagram.com" aria-label="Instagram">
+            <img src="../../assets/imgs/insta.png" alt="Instagram">
+          </a>
+
+          <a href="https://x.com" aria-label="Twitter">
+            <img src="../../assets/imgs/tt.png" alt="Twitter">
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy">
+      &copy; 2025 Bem-Estar Jovem. Todos os direitos reservados. <br>
+      Um espaço seguro para apoiar o seu bem-estar.
+    </div>
+  </footer>
+
+  <script src="../../js/script.js"></script>
+</body>
+
+</html>
